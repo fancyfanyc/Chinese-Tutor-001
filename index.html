@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hanzi Master - Interactive Chinese Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .font-chinese {
+        font-family: 'Noto Serif SC', serif;
+      }
+      /* Mi Zi Ge (Rice Grid) Background Logic */
+      .mizige-bg {
+        position: relative;
+        background-color: white;
+      }
+      .mizige-bg::before,
+      .mizige-bg::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      /* Vertical and Horizontal center lines */
+      .mizige-lines {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border: 2px solid #b91c1c; /* Red border */
+      }
+      /* Dashed Center Lines */
+      .mizige-lines::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        border-top: 1px dashed #b91c1c;
+      }
+      .mizige-lines::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        height: 100%;
+        width: 1px;
+        border-left: 1px dashed #b91c1c;
+      }
+      /* Diagonal Lines */
+      .mizige-diagonals {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mizige-diagonals::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 141.4%;
+        height: 1px;
+        border-top: 1px dashed #b91c1c;
+        transform-origin: 0 0;
+        transform: rotate(45deg);
+      }
+      .mizige-diagonals::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 141.4%;
+        height: 1px;
+        border-top: 1px dashed #b91c1c;
+        transform-origin: 100% 0;
+        transform: rotate(-45deg);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "hanzi-writer": "https://aistudiocdn.com/hanzi-writer@^3.7.3",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-stone-50 text-slate-800">
+    <div id="root"></div>
+  </body>
+</html>
